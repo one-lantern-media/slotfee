@@ -17,8 +17,8 @@ function rc(){
   var t=dt.textContent.trim(),row=dt.parentElement,dd=row.querySelector('dd');
   if(t==='Estimated Ad Price'){
    dt.lastChild.textContent=' Flat rate from';row.classList.add('sf-rc-big');
-   dd.textContent=price>0?fm(price):'Rates on request';
-   if(price>0&&subs>0){var r=row.cloneNode(true);r.classList.remove('sf-rc-big');r.querySelector('dt').lastChild.textContent=' Per 1,000 subs';r.querySelector('dd').textContent='$'+(price/subs*1000).toFixed(2);row.parentNode.insertBefore(r,row.nextSibling)}
+   var fx=(it.introduction||'').match(/(CA\$|A\$|£|€)\s?[\d,]+/);dd.textContent=price>0?(fx?fx[0]:fm(price)):'Rates on request';if(fx&&price>0){var al=document.createElement('span');al.style.cssText='display:block;font-size:14px;font-weight:500;color:#4A544D;margin-top:4px';al.textContent='about '+fm(price)+' (USD, approx.)';dd.appendChild(al)}
+   if(price>0&&subs>0){var r=row.cloneNode(true);r.classList.remove('sf-rc-big');r.querySelector('dt').lastChild.textContent=fx?' Per 1,000 subs (USD, approx.)':' Per 1,000 subs';r.querySelector('dd').textContent='$'+(price/subs*1000).toFixed(2);row.parentNode.insertBefore(r,row.nextSibling)}
   }
   if(t==='Estimated Subscribers'){dt.lastChild.textContent=' Subscribers (publisher-reported)';if(subs)dd.textContent=subs.toLocaleString('en-US')}
  });
@@ -26,7 +26,7 @@ function rc(){
   var b=document.createElement('a');b.href=book;b.textContent='Book with the publisher';
   b.className=(cta?cta.className:'')+' sf-rc-book';b.style.padding='0 16px';w.appendChild(b)}
  var n=document.createElement('p');n.className='sf-note';n.style.margin='8px 0 6px';
- n.textContent="Rates and audience figures are the publisher's own, from its booking page or media kit. Confirm the current rate before you pay.";w.appendChild(n);
+ n.textContent="Rates and audience figures are the publisher's own, from its booking page or media kit."+(/(CA\$|A\$|£|€)\s?[\d,]+/.test(it.introduction||'')?" USD figures are approximate (ECB rate, 27 Nov 2026).":"")+" Confirm the current rate before you pay.";w.appendChild(n);
 }
 var t;function run(){clearTimeout(t);t=setTimeout(rc,120)}
 document.addEventListener('inertia:finish',run);
